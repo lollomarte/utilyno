@@ -1,0 +1,48 @@
+import { notFound } from "next/navigation";
+import { createServiceClient as admin } from "@/lib/supabase/service";
+import { getEligiblePlayers } from "@/lib/pdo/players";
+import { CATEGORIES, CLOSES_AT, EDITION, type Picks } from "@/lib/pdo/config";
+import VoteForm from "./VoteForm";
+import "../pdo.css";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Pallone d'Oro", robots: { index: false, follow: false } };
+
+type Params = { token: string };
+
+export default async function Page({ params }: { params: Promise<Params> | Params }) {
+  const { token } = await params;
+  const db = admin();
+
+  const { data: voter } = await db
+    .from("pdo_voters")
+    .select("id, player_id")
+    .eq("token", token)
+    .eq("edition", EDITION)
+    .maybeSingle();
+  if (!voter) notFound();
+
+  const players = await getEligiblePlayers();
+  const me = players.find((p) => p.id === voter.player_id);
+
+  const { data: ballot } = await db.from("pdo_ballots").select("picks").eq("voter_id", voter.id).maybeSingle();
+  const initial: Picks = {};
+  for (const c of CATEGORIES) initial[c.key] = (ballot?.picks as Picks | undefined)?.[c.key] ?? [null, null, null];
+
+  const closed = !!CLOSES_AT && Date.now() > new Date(CLOSES_AT).getTime();
+
+  return (
+    <div className="pdo">
+      <VoteForm
+        token={token}
+        voterName={me?.first ?? ""}
+        players={players}
+        initial={initial}
+        alreadyVoted={!!ballot}
+        closed={closed}
+        categories={CATEGORIES}
+        edition={EDITION}
+      />
+    </div>
+  );
+}

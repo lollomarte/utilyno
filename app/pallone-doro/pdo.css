@@ -1,0 +1,187 @@
+/* Pallone d'Oro: stili isolati con prefisso .pdo, costruiti sui token dell'album (globals.css). */
+.pdo {
+  --pdo-pitch: var(--accent);
+  --pdo-pitch-ink: var(--on-accent);
+  --pdo-gold: var(--album-yellow);
+  --pdo-gold-ink: var(--text-1);
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-1);
+}
+.pdo-adm { max-width: 900px; }
+.pdo * { box-sizing: border-box; }
+.pdo h1, .pdo h2, .pdo h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.pdo h1 { font-size: 34px; font-weight: 700; }
+.pdo h2 { font-size: 24px; font-weight: 600; }
+.pdo h3 { font-size: 18px; font-weight: 600; }
+.pdo-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; position: relative; }
+.pdo-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--album-red) 0 33.3%, var(--album-yellow) 33.3% 66.6%, var(--album-blue) 66.6%);
+  border-radius: 2px;
+}
+.pdo-eyebrow {
+  font: 600 12px var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.pdo-note { color: var(--text-2); font-size: 14px; margin: 0; }
+.pdo-err { color: var(--loss); margin: 0; font-weight: 600; }
+.pdo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 0 var(--border);
+}
+.pdo-dots { display: flex; gap: 4px; }
+.pdo-dots i { flex: 1; height: 6px; background: var(--surface-3); border-radius: 3px; }
+.pdo-dots i.done { background: var(--pdo-pitch); }
+.pdo-dots i.now { background: var(--pdo-gold); }
+.pdo-meta { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.pdo-badge {
+  font: 600 11px var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: var(--pdo-gold);
+  color: var(--pdo-gold-ink);
+  border-radius: 999px;
+}
+.pdo-slots { display: flex; flex-direction: column; gap: 10px; }
+.pdo-slot {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text-1);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+.pdo-slot:hover { border-color: var(--accent); }
+.pdo-slot .pts { font: 700 30px var(--font-display); color: var(--gold); line-height: 1; text-align: center; }
+.pdo-slot .pts small { display: block; font: 600 10px var(--font-display); letter-spacing: 0.1em; color: var(--text-3); }
+.pdo-slot .who { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.pdo-slot .who.empty { color: var(--text-3); font-weight: 400; }
+.pdo-slot .who small { display: block; font: 600 11px var(--font-display); letter-spacing: 0.08em; color: var(--text-3); text-transform: uppercase; }
+.pdo .role { font: 600 11px var(--font-display); letter-spacing: 0.1em; color: var(--text-3); text-transform: uppercase; white-space: nowrap; }
+.pdo-clear, .pdo-link {
+  background: none;
+  border: 0;
+  font: 500 13px var(--font-sans);
+  cursor: pointer;
+  padding: 6px 0;
+  color: var(--loss);
+  text-align: left;
+}
+.pdo-link { color: var(--accent); text-decoration: underline; padding: 0; }
+.pdo-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pdo-row > .pdo-btn { flex: 1 1 140px; }
+.pdo-btn {
+  font: 600 17px var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.pdo-btn.primary { background: var(--pdo-pitch); border-color: var(--pdo-pitch); color: var(--pdo-pitch-ink); }
+.pdo-btn.gold { background: var(--pdo-gold); border-color: var(--pdo-gold); color: var(--pdo-gold-ink); }
+.pdo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pdo-sumrow { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.pdo-sumrow:last-child { border: 0; }
+.pdo-sumrow b { font: 600 15px var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; }
+.pdo-ovl { position: fixed; inset: 0; background: rgba(35, 26, 18, 0.55); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.pdo-sheet {
+  background: var(--surface);
+  color: var(--text-1);
+  width: 100%;
+  max-width: 620px;
+  max-height: 84%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 4px solid var(--pdo-gold);
+}
+.pdo-sheet input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-1);
+}
+.pdo-list { overflow-y: auto; display: flex; flex-direction: column; border-top: 1px solid var(--border); min-height: 120px; }
+.pdo-pl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pdo-pl:hover:not(:disabled) { background: var(--surface-2); }
+.pdo-pl:disabled { opacity: 0.35; cursor: not-allowed; }
+.pdo button:focus-visible, .pdo input:focus-visible, .pdo a:focus-visible { outline: 3px solid var(--album-blue); outline-offset: 2px; }
+
+/* Admin */
+.pdo-adm table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pdo-adm th, .pdo-adm td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.pdo-adm th { font: 600 12px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); }
+.pdo-adm td.ok { color: var(--win); font-weight: 600; }
+.pdo-adm td.ko { color: var(--text-3); }
+.pdo-adm td .url { display: block; font: 12px ui-monospace, monospace; color: var(--text-3); overflow-wrap: anywhere; margin-top: 2px; }
+.pdo-adm .scroll { overflow-x: auto; }
+.pdo-adm a:not(.pdo-btn) { color: var(--accent); font-weight: 600; }
+.pdo-res { display: flex; flex-direction: column; gap: 6px; }
+.pdo-rr { display: grid; grid-template-columns: 24px 1fr 40px; gap: 8px; align-items: center; }
+.pdo-rr.win .nm { font-weight: 700; }
+.pdo-rr .pt { text-align: right; font: 600 16px var(--font-display); }
+.pdo-rr .bar { grid-column: 2/3; height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.pdo-rr .bar i { display: block; height: 100%; background: var(--pdo-pitch); }
+.pdo-rr.win .bar i { background: var(--pdo-gold); }
+.pdo-pitch { background: var(--pdo-pitch); color: var(--pdo-pitch-ink); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.pdo-pitch .pdo-eyebrow { color: inherit; opacity: 0.85; }
+.pdo-pline { display: flex; justify-content: space-around; gap: 8px; text-align: center; }
+.pdo-pline div { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.pdo-pline small { display: block; font: 600 10px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }

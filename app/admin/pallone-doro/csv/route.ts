@@ -1,0 +1,33 @@
+import { createServiceClient as admin } from "@/lib/supabase/service";
+import { getEligiblePlayers } from "@/lib/pdo/players";
+import { isPdoAdmin } from "@/lib/pdo/auth";
+import { tally } from "@/lib/pdo/tally";
+import { CATEGORIES, EDITION, type Picks } from "@/lib/pdo/config";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  if (!(await isPdoAdmin())) return new Response("Not found", { status: 404 });
+
+  const db = admin();
+  const players = await getEligiblePlayers();
+  const name = new Map(players.map((p) => [p.id, p.name]));
+  const { data: voters } = await db.from("pdo_voters").select("id").eq("edition", EDITION);
+  const { data: ballots } = await db.from("pdo_ballots").select("picks").in("voter_id", (voters ?? []).map((v) => v.id));
+  const T = tally((ballots ?? []).map((b) => b.picks as Picks));
+
+  const q = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [["Categoria", "Posizione", "Giocatore", "Punti", "Prime scelte", "Seconde scelte", "Terze scelte"].map(q).join(";")];
+  for (const c of CATEGORIES)
+    (T[c.key] ?? []).forEach((r, i) =>
+      lines.push([c.title, i + 1, name.get(r.id) ?? "?", r.pts, r.n[0], r.n[1], r.n[2]].map(q).join(";")),
+    );
+
+  return new Response("\uFEFF" + lines.join("\r\n"), {
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="pallone-doro-${EDITION}.csv"`,
+      "cache-control": "no-store",
+    },
+  });
+}
