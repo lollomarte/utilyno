@@ -6,7 +6,7 @@ import VoteForm from "./VoteForm";
 import "../pdo.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Pallone d'Oro", robots: { index: false, follow: false } };
+export const metadata = { title: "Pippi Awards", robots: { index: false, follow: false } };
 
 type Params = { token: string };
 

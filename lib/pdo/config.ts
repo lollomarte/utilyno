@@ -1,4 +1,4 @@
-// Configurazione del Pallone d'Oro. Questo è il file da ritoccare ogni anno.
+// Configurazione dei Pippi Awards (ex Pallone d'Oro). Questo è il file da ritoccare ogni anno.
 
 export const EDITION = 2026;
 
@@ -33,8 +33,8 @@ export const CATEGORIES: Category[] = [
   { key: "cc", title: "Miglior centrocampista centrale", prizes: 1, roles: ["Cen"] },
   { key: "ala", title: "Miglior ala", prizes: 2, roles: ["Cen", "Att", "Est"] },
   { key: "att", title: "Miglior attaccante", prizes: 1, roles: ["Att"] },
-  { key: "mip", title: "Most Improved Player", prizes: 1, roles: null, hint: "Chi è migliorato di più rispetto all'anno scorso." },
-  { key: "mvp", title: "Most Valuable Player", prizes: 1, roles: null, hint: "Il giocatore più decisivo della stagione." },
+  { key: "mip", title: "Most Improved Player (MIP)", prizes: 1, roles: null, hint: "Chi è migliorato di più rispetto all'anno scorso." },
+  { key: "mvp", title: "Most Valuable Player (MVP)", prizes: 1, roles: null, hint: "Il giocatore più decisivo della stagione." },
   { key: "jol", title: "Miglior Jolly", prizes: 1, roles: null, hint: "Chi si adatta a qualsiasi ruolo." },
 ];
 

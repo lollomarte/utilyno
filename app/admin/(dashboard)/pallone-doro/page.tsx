@@ -9,7 +9,7 @@ import { CATEGORIES, CLOSES_AT, CLOSES_LABEL, EDITION, type Picks } from "@/lib/
 import "../../../pallone-doro/pdo.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Admin Pallone d'Oro", robots: { index: false, follow: false } };
+export const metadata = { title: "Admin Pippi Awards", robots: { index: false, follow: false } };
 
 async function generate() {
   "use server";
@@ -64,7 +64,7 @@ export default async function Page() {
     <div className="pdo pdo-adm">
       <header className="pdo-head">
         <div className="pdo-eyebrow">Admin · Edizione {EDITION}</div>
-        <h1>Pallone d&apos;Oro</h1>
+        <h1>Pippi Awards</h1>
       </header>
 
       <section className="pdo-card">
@@ -95,7 +95,7 @@ export default async function Page() {
                   <td className={r.voted_at ? "ok" : "ko"}>{r.voted_at ? "Ha votato" : "Manca"}</td>
                   <td>
                     <a
-                      href={`https://wa.me/?text=${encodeURIComponent(`Ciao ${r.first}, vota il Pallone d'Oro del Calciotto: ${r.url}\nSi vota fino al ${CLOSES_LABEL}. Il link è solo tuo, non girarlo.`)}`}
+                      href={`https://wa.me/?text=${encodeURIComponent(`Ciao ${r.first}, vota i Pippi Awards del Calciotto: ${r.url}\nSi vota fino al ${CLOSES_LABEL}. Il link è solo tuo, non girarlo.`)}`}
                       target="_blank"
                       rel="noreferrer"
                     >

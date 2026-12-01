@@ -26,7 +26,7 @@ export async function GET() {
   return new Response("\uFEFF" + lines.join("\r\n"), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="pallone-doro-${EDITION}.csv"`,
+      "content-disposition": `attachment; filename="pippi-awards-${EDITION}.csv"`,
       "cache-control": "no-store",
     },
   });

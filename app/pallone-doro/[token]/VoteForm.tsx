@@ -63,7 +63,7 @@ export default function VoteForm(props: {
   if (props.closed)
     return (
       <section className="pdo-card">
-        <h1>Pallone d&apos;Oro {props.edition}</h1>
+        <h1>Pippi Awards {props.edition}</h1>
         <p>Le votazioni sono chiuse{props.deadline ? ` dal ${props.deadline}` : ""}. Le schede inviate sono state registrate.</p>
       </section>
     );
@@ -83,7 +83,7 @@ export default function VoteForm(props: {
     <>
       <header className="pdo-head">
         <div className="pdo-eyebrow">Calciotto di Pippi · Stagione {props.edition}</div>
-        <h1>Pallone d&apos;Oro</h1>
+        <h1>Pippi Awards</h1>
       </header>
       <Dots />
 

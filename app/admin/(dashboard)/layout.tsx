@@ -35,7 +35,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             href="/admin/pallone-doro"
             className="tap px-3 py-1.5 text-sm rounded-full border border-line hover:border-line-strong"
           >
-            Pallone d&apos;Oro
+            Pippi Awards
           </Link>
         </nav>
         <form action={logout}>
