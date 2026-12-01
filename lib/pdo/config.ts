@@ -3,7 +3,10 @@
 export const EDITION = 2026;
 
 // Data ISO (es. "2026-12-20T23:59:00+01:00") per chiudere i voti da solo; null = aperte.
-export const CLOSES_AT: string | null = null;
+export const CLOSES_AT: string | null = "2026-12-10T20:00:00+01:00";
+
+// Come mostrare la scadenza nei testi (tenerla allineata a CLOSES_AT).
+export const CLOSES_LABEL = "10 dicembre alle 20:00";
 
 // true = nessuno può votare se stesso.
 export const BLOCK_SELF_VOTE = false;

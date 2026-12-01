@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
-import { CATEGORIES, CLOSES_AT, EDITION, type Picks } from "@/lib/pdo/config";
+import { CATEGORIES, CLOSES_AT, CLOSES_LABEL, EDITION, type Picks } from "@/lib/pdo/config";
 import VoteForm from "./VoteForm";
 import "../pdo.css";
 
@@ -40,6 +40,7 @@ export default async function Page({ params }: { params: Promise<Params> | Param
         initial={initial}
         alreadyVoted={!!ballot}
         closed={closed}
+        deadline={CLOSES_AT ? CLOSES_LABEL : null}
         categories={CATEGORIES}
         edition={EDITION}
       />

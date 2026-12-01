@@ -16,6 +16,7 @@ export default function VoteForm(props: {
   initial: Picks;
   alreadyVoted: boolean;
   closed: boolean;
+  deadline: string | null;
   categories: Category[];
   edition: number;
 }) {
@@ -64,7 +65,7 @@ export default function VoteForm(props: {
     return (
       <section className="pdo-card">
         <h1>Pallone d&apos;Oro {props.edition}</h1>
-        <p>Le votazioni sono chiuse.</p>
+        <p>Le votazioni sono chiuse{props.deadline ? ` dal ${props.deadline}` : ""}. Le schede inviate sono state registrate.</p>
       </section>
     );
 
@@ -72,7 +73,7 @@ export default function VoteForm(props: {
     return (
       <section className="pdo-card">
         <h1>Scheda inviata</h1>
-        <p>Grazie {props.voterName}, il tuo voto è registrato. Se cambi idea puoi riaprire questo link e inviare di nuovo: conta l&apos;ultima scheda.</p>
+        <p>Grazie {props.voterName}, il tuo voto è registrato. Se cambi idea puoi riaprire questo link e inviare di nuovo: conta l&apos;ultima scheda.{props.deadline ? ` Puoi modificarla fino al ${props.deadline}.` : ""}</p>
         <button className="pdo-btn" onClick={() => { setDone(false); setStep(CATS.length + 1); }}>Modifica la scheda</button>
       </section>
     );
@@ -94,6 +95,7 @@ export default function VoteForm(props: {
             Per ogni categoria scegli fino a tre giocatori: la prima scelta vale 3 punti, la seconda 2, la terza 1. Puoi lasciare vuote le scelte che non vuoi dare.
             Questo link è tuo: non condividerlo.
           </p>
+          {props.deadline && <p className="pdo-note">Puoi votare e modificare la scheda fino al {props.deadline}, poi le votazioni si chiudono.</p>}
           {props.alreadyVoted && <p className="pdo-note">Hai già votato. Puoi rivedere e cambiare la scheda: conta l&apos;ultima inviata.</p>}
           <button className="pdo-btn primary" onClick={() => setStep(1)}>{props.alreadyVoted ? "Rivedi la scheda" : "Inizia a votare"}</button>
         </section>

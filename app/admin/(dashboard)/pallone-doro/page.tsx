@@ -5,7 +5,7 @@ import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
 import { isPdoAdmin } from "@/lib/pdo/auth";
 import { tally } from "@/lib/pdo/tally";
-import { CATEGORIES, EDITION, type Picks } from "@/lib/pdo/config";
+import { CATEGORIES, CLOSES_AT, CLOSES_LABEL, EDITION, type Picks } from "@/lib/pdo/config";
 import "../../../pallone-doro/pdo.css";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +70,7 @@ export default async function Page() {
       <section className="pdo-card">
         <h2>Link personali</h2>
         <p className="pdo-note">
+          {CLOSES_AT ? (Date.now() > new Date(CLOSES_AT).getTime() ? `Votazioni chiuse dal ${CLOSES_LABEL}. ` : `Votazioni aperte fino al ${CLOSES_LABEL}. `) : ""}
           {voted} schede ricevute su {rows.length} link.
           {missing > 0 ? ` ${missing} giocatori senza link.` : ""} Il pulsante crea solo i link mancanti e non tocca quelli esistenti.
         </p>
@@ -94,7 +95,7 @@ export default async function Page() {
                   <td className={r.voted_at ? "ok" : "ko"}>{r.voted_at ? "Ha votato" : "Manca"}</td>
                   <td>
                     <a
-                      href={`https://wa.me/?text=${encodeURIComponent(`Ciao ${r.first}, vota il Pallone d'Oro del Calciotto: ${r.url}\nIl link è solo tuo, non girarlo.`)}`}
+                      href={`https://wa.me/?text=${encodeURIComponent(`Ciao ${r.first}, vota il Pallone d'Oro del Calciotto: ${r.url}\nSi vota fino al ${CLOSES_LABEL}. Il link è solo tuo, non girarlo.`)}`}
                       target="_blank"
                       rel="noreferrer"
                     >
