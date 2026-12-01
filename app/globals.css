@@ -527,3 +527,16 @@ h3.font-display {
 @media (prefers-reduced-motion: reduce) {
   .pack-sheen { animation: none; }
 }
+
+/* Timbro "Controfigura" sulle figurine con la foto di un calciatore famoso (lib/sosia.ts). */
+.sosia-stamp {
+  color: var(--album-red);
+  background: rgba(251, 246, 234, 0.92);
+  border-style: solid;
+  border-color: var(--album-red);
+  border-radius: 1cqw;
+  transform: rotate(-7deg);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  box-shadow: 0.5cqw 0.5cqw 0 rgba(35, 26, 18, 0.25);
+}

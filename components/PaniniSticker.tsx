@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { initials, ruoloLabel } from "@/lib/format";
 import { currentSeason } from "@/lib/season";
+import { sosiaFor } from "@/lib/sosia";
 import type { Ruolo } from "@/lib/types";
 
 /**
@@ -20,7 +21,7 @@ export function PaniniSticker({
   className = "",
   sizes = "(max-width: 640px) 50vw, 240px",
 }: {
-  player: { nome: string; cognome: string; foto_url: string | null; ruolo?: Ruolo | null; attivo?: boolean };
+  player: { id?: string; nome: string; cognome: string; foto_url: string | null; ruolo?: Ruolo | null; attivo?: boolean };
   number?: number | null;
   foil?: boolean;
   className?: string;
@@ -28,6 +29,8 @@ export function PaniniSticker({
 }) {
   const season = currentSeason().replace(/20(\d\d)\/20(\d\d)/, "$1/$2");
   const inactive = player.attivo === false;
+  // Senza foto: un calciatore famoso dello stesso ruolo, con il timbro "Controfigura".
+  const sosia = sosiaFor(player.id, player.foto_url);
 
   return (
     <div className={`relative aspect-[5/7] ${className}`} style={{ containerType: "inline-size" }}>
@@ -46,6 +49,23 @@ export function PaniniSticker({
               sizes={sizes}
               className={`object-cover object-top ${inactive ? "grayscale" : ""}`}
             />
+          ) : sosia ? (
+            <>
+              <Image
+                src={sosia.src}
+                alt={`Controfigura di ${player.nome} ${player.cognome}: ${sosia.name}`}
+                title={`Controfigura: ${sosia.name}`}
+                fill
+                sizes={sizes}
+                className={`object-cover object-top ${inactive ? "grayscale" : ""}`}
+              />
+              <span
+                className="sosia-stamp absolute font-display font-bold uppercase"
+                style={{ left: "4cqw", bottom: "4cqw", fontSize: "6.5cqw", padding: "0.6cqw 2cqw", borderWidth: "0.8cqw" }}
+              >
+                Controfigura
+              </span>
+            </>
           ) : (
             <div
               className="flex h-full w-full items-center justify-center font-display font-bold text-white/90"
