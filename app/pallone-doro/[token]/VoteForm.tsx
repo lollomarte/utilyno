@@ -25,7 +25,6 @@ export default function VoteForm(props: {
   const [step, setStep] = useState(0); // 0 intro, 1..n categorie, n+1 riepilogo
   const [sheet, setSheet] = useState<{ cat: number; slot: number } | null>(null);
   const [q, setQ] = useState("");
-  const [all, setAll] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState("");
   const [pending, start] = useTransition();
@@ -115,10 +114,10 @@ export default function VoteForm(props: {
               const id = picks[cat.key]?.[s] ?? null;
               return (
                 <div key={s}>
-                  <button className="pdo-slot" onClick={() => { setSheet({ cat: step - 1, slot: s }); setQ(""); setAll(false); }}>
+                  <button className="pdo-slot" onClick={() => { setSheet({ cat: step - 1, slot: s }); setQ(""); }}>
                     <span className="pts">{PTS[s]}<small>PUNTI</small></span>
                     <span className={id ? "who" : "who empty"}>{id ? <><small>{ORD[s]}</small>{nm(id)}</> : "Scegli un giocatore"}</span>
-                    <span className="role">{id ? byId.get(id)?.role ?? "" : "+"}</span>
+                    <span className="role">{id ? "" : "+"}</span>
                   </button>
                   {id && <button className="pdo-clear" onClick={() => set(cat, s, null)}>Rimuovi {ORD[s]}</button>}
                 </div>
@@ -158,8 +157,7 @@ export default function VoteForm(props: {
         const needle = q.trim().toLowerCase();
         const list = players.filter(
           (p) =>
-            (!needle || p.name.toLowerCase().includes(needle)) &&
-            (!c.roles || all || !p.role || c.roles.includes(p.role)),
+            !needle || p.name.toLowerCase().includes(needle),
         );
         return (
           <div className="pdo-ovl" onClick={() => setSheet(null)}>
@@ -169,7 +167,6 @@ export default function VoteForm(props: {
                 <button className="pdo-clear" onClick={() => setSheet(null)}>Chiudi</button>
               </div>
               <input type="search" autoFocus placeholder="Cerca un nome" value={q} onChange={(e) => setQ(e.target.value)} />
-              {c.roles && <button className="pdo-link" onClick={() => setAll(!all)}>{all ? "Mostra solo i ruoli indicati" : "Mostra tutti i giocatori"}</button>}
               <div className="pdo-list">
                 {list.length === 0 && <p className="pdo-note">Nessun giocatore trovato.</p>}
                 {list.map((p) => (
@@ -180,7 +177,7 @@ export default function VoteForm(props: {
                     onClick={() => { set(c, sheet.slot, p.id); setSheet(null); }}
                   >
                     <span>{p.name}</span>
-                    <span className="role">{taken.has(p.id) ? "già scelto" : p.role ?? ""}</span>
+                    <span className="role">{taken.has(p.id) ? "già scelto" : ""}</span>
                   </button>
                 ))}
               </div>
