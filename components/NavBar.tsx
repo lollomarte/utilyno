@@ -6,10 +6,12 @@ import { usePathname } from "next/navigation";
 import { NAV_ITEMS, isNavItemActive } from "@/components/navItems";
 import { NavDrawer } from "@/components/NavDrawer";
 import { NavExtraMenu } from "@/components/NavExtraMenu";
+import { Garland, SantaHat, useChristmas } from "@/components/Christmas";
 
 export function NavBar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const xmas = useChristmas();
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -20,7 +22,8 @@ export function NavBar() {
   return (
     <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur shadow-float">
       <div className="mx-auto max-w-3xl px-4 flex items-center justify-between h-14">
-        <Link href="/" className="tap flex items-center gap-2" aria-label="Calciotto di Pippi, home">
+        <Link href="/" className="tap relative flex items-center gap-2" aria-label="Calciotto di Pippi, home">
+          {xmas && <SantaHat />}
           {/* Testata da album: scudetto rosso inclinato con il nome in giallo. */}
           <span className="-skew-x-12 rounded-md bg-album-red px-2.5 py-0.5 shadow-[2px_2px_0_var(--color-album-blue)]">
             <span className="block skew-x-12 font-display font-bold uppercase tracking-wide text-lg leading-tight text-album-yellow">
@@ -85,6 +88,7 @@ export function NavBar() {
         </button>
       </div>
       <div className="album-stripe" aria-hidden />
+      {xmas && <Garland />}
 
       <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} pathname={pathname} />
     </header>
