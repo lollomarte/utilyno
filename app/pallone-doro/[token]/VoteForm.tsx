@@ -28,6 +28,7 @@ export default function VoteForm(props: {
   const [q, setQ] = useState("");
   const [done, setDone] = useState(false);
   const [err, setErr] = useState("");
+  const [egg, setEgg] = useState(false); // easter egg: Avallone primo tra i portieri
   const [pending, start] = useTransition();
 
   useEffect(() => { window.scrollTo({ top: 0 }); }, [step, done]);
@@ -37,6 +38,7 @@ export default function VoteForm(props: {
   const total = CATS.length + 2;
 
   function set(cat: Category, slot: number, id: string | null) {
+    if (cat.key === "por" && slot === 0 && id && byId.get(id)?.name === "Avallone Alessio") setEgg(true);
     setPicks((s) => {
       const arr = [...(s[cat.key] ?? [null, null, null])];
       arr[slot] = id;
@@ -150,6 +152,17 @@ export default function VoteForm(props: {
             <button className="pdo-btn gold" disabled={pending} onClick={send}>{pending ? "Invio…" : "Invia la scheda"}</button>
           </div>
         </>
+      )}
+
+      {egg && (
+        <div className="pdo-egg" role="alertdialog" aria-label="No ma dai?" onClick={() => setEgg(false)}>
+          <div className="pdo-egg-card" onClick={(e) => e.stopPropagation()}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pdo/no-ma-dai.jpg" alt="" width={436} height={245} />
+            <p>No ma dai?</p>
+            <button className="pdo-btn primary" onClick={() => setEgg(false)}>Sì, confermo</button>
+          </div>
+        </div>
       )}
 
       {sheet && (() => {
