@@ -12,6 +12,7 @@ const ORD = ["1ª scelta", "2ª scelta", "3ª scelta"];
 export default function VoteForm(props: {
   token: string;
   voterName: string;
+  selfId: string;
   players: P[];
   initial: Picks;
   alreadyVoted: boolean;
@@ -91,7 +92,7 @@ export default function VoteForm(props: {
         <section className="pdo-card">
           <h2>Ciao {props.voterName || "giocatore"}</h2>
           <p>
-            Per ogni categoria scegli fino a tre giocatori: la prima scelta vale 3 punti, la seconda 2, la terza 1. Puoi lasciare vuote le scelte che non vuoi dare.
+            Per ogni categoria scegli fino a tre giocatori: la prima scelta vale 3 punti, la seconda 2, la terza 1. Puoi lasciare vuote le scelte che non vuoi dare. Puoi votare anche te stesso, ma solo come 3ª scelta.
             Questo link è tuo: non condividerlo.
           </p>
           {props.deadline && <p className="pdo-note">Puoi votare e modificare la scheda fino al {props.deadline}, poi le votazioni si chiudono.</p>}
@@ -157,7 +158,8 @@ export default function VoteForm(props: {
         const needle = q.trim().toLowerCase();
         const list = players.filter(
           (p) =>
-            !needle || p.name.toLowerCase().includes(needle),
+            (!needle || p.name.toLowerCase().includes(needle)) &&
+            (sheet.slot === 2 || p.id !== props.selfId),
         );
         return (
           <div className="pdo-ovl" onClick={() => setSheet(null)}>

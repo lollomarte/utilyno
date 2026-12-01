@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
 import { CATEGORIES, CLOSES_AT, CLOSES_LABEL, EDITION, type Picks } from "@/lib/pdo/config";
+import { selfToThird } from "@/lib/pdo/self";
 import VoteForm from "./VoteForm";
 import "../pdo.css";
 
@@ -27,7 +28,7 @@ export default async function Page({ params }: { params: Promise<Params> | Param
 
   const { data: ballot } = await db.from("pdo_ballots").select("picks").eq("voter_id", voter.id).maybeSingle();
   const initial: Picks = {};
-  for (const c of CATEGORIES) initial[c.key] = (ballot?.picks as Picks | undefined)?.[c.key] ?? [null, null, null];
+  for (const c of CATEGORIES) initial[c.key] = selfToThird((ballot?.picks as Picks | undefined)?.[c.key] ?? [], voter.player_id);
 
   const closed = !!CLOSES_AT && Date.now() > new Date(CLOSES_AT).getTime();
 
@@ -36,6 +37,7 @@ export default async function Page({ params }: { params: Promise<Params> | Param
       <VoteForm
         token={token}
         voterName={me?.first ?? ""}
+        selfId={voter.player_id}
         players={players}
         initial={initial}
         alreadyVoted={!!ballot}

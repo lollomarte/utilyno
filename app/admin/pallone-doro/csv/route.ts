@@ -2,6 +2,7 @@ import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
 import { isPdoAdmin } from "@/lib/pdo/auth";
 import { tally } from "@/lib/pdo/tally";
+import { applySelfRule } from "@/lib/pdo/self";
 import { CATEGORIES, EDITION, type Picks } from "@/lib/pdo/config";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +13,10 @@ export async function GET() {
   const db = admin();
   const players = await getEligiblePlayers();
   const name = new Map(players.map((p) => [p.id, p.name]));
-  const { data: voters } = await db.from("pdo_voters").select("id").eq("edition", EDITION);
-  const { data: ballots } = await db.from("pdo_ballots").select("picks").in("voter_id", (voters ?? []).map((v) => v.id));
-  const T = tally((ballots ?? []).map((b) => b.picks as Picks));
+  const { data: voters } = await db.from("pdo_voters").select("id, player_id").eq("edition", EDITION);
+  const { data: ballots } = await db.from("pdo_ballots").select("picks, voter_id").in("voter_id", (voters ?? []).map((v) => v.id));
+  const selfOf = new Map((voters ?? []).map((v) => [v.id, v.player_id]));
+  const T = tally((ballots ?? []).map((b) => applySelfRule(b.picks as Picks, selfOf.get(b.voter_id))));
 
   const q = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
   const lines = [["Categoria", "Posizione", "Giocatore", "Punti", "Prime scelte", "Seconde scelte", "Terze scelte"].map(q).join(";")];

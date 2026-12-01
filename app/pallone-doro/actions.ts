@@ -2,6 +2,7 @@
 
 import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
+import { selfToThird } from "@/lib/pdo/self";
 import { BLOCK_SELF_VOTE, CATEGORIES, CLOSES_AT, EDITION, type Picks } from "@/lib/pdo/config";
 
 export async function submitBallot(token: string, picks: Picks): Promise<{ ok: boolean; error?: string }> {
@@ -24,13 +25,14 @@ export async function submitBallot(token: string, picks: Picks): Promise<{ ok: b
   for (const c of CATEGORIES) {
     const raw = Array.isArray(picks?.[c.key]) ? picks[c.key].slice(0, 3) : [];
     const seen = new Set<string>();
-    clean[c.key] = [0, 1, 2].map((i) => {
+    const row = [0, 1, 2].map((i) => {
       const id = raw[i];
       if (!id || typeof id !== "string" || !valid.has(id) || seen.has(id)) return null;
       if (BLOCK_SELF_VOTE && id === voter.player_id) return null;
       seen.add(id);
       return id;
     });
+    clean[c.key] = selfToThird(row, voter.player_id);
   }
 
   const now = new Date().toISOString();

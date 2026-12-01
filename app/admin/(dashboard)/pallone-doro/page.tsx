@@ -5,6 +5,7 @@ import { createServiceClient as admin } from "@/lib/supabase/service";
 import { getEligiblePlayers } from "@/lib/pdo/players";
 import { isPdoAdmin } from "@/lib/pdo/auth";
 import { tally } from "@/lib/pdo/tally";
+import { applySelfRule } from "@/lib/pdo/self";
 import { CATEGORIES, CLOSES_AT, CLOSES_LABEL, EDITION, type Picks } from "@/lib/pdo/config";
 import "../../../pallone-doro/pdo.css";
 
@@ -43,7 +44,8 @@ export default async function Page() {
     .from("pdo_ballots")
     .select("picks, voter_id")
     .in("voter_id", (voters ?? []).map((v) => v.id));
-  const T = tally((ballots ?? []).map((b) => b.picks as Picks));
+  const selfOf = new Map((voters ?? []).map((v) => [v.id, v.player_id]));
+  const T = tally((ballots ?? []).map((b) => applySelfRule(b.picks as Picks, selfOf.get(b.voter_id))));
 
   const rows = (voters ?? [])
     .map((v) => ({
