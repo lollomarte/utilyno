@@ -6,6 +6,8 @@ import { useToast } from "@/components/Toast";
 
 const messages: Record<string, string> = {
   "player-saved": "Giocatore salvato",
+  "player-deleted": "Giocatore eliminato",
+  "player-has-matches": "Ha già giocato delle partite: si può solo disattivare",
   "match-saved": "Partita salvata",
   "match-deleted": "Partita eliminata",
   "next-match-saved": "Prossima partita aggiornata",

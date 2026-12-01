@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { getAllPlayers } from "@/lib/data/players";
 import { toggleActiveAction } from "@/lib/actions/players";
+import { DeletePlayerButton } from "@/components/admin/DeletePlayerButton";
+import { createClient } from "@/lib/supabase/server";
 import { PlayerAvatar } from "@/components/PlayerAvatar";
 import { ButtonLink } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
@@ -15,6 +17,16 @@ export default async function AdminGiocatoriPage({
 }) {
   const { q } = await searchParams;
   const players = await getAllPlayers({ search: q });
+
+  // Presenze per giocatore: si può eliminare solo chi non ha mai giocato.
+  const supabase = await createClient();
+  const played = new Set<string>();
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.from("match_participants").select("player_id").range(from, from + 999);
+    if (error) throw error;
+    (data ?? []).forEach((r) => played.add(r.player_id));
+    if (!data || data.length < 1000) break;
+  }
 
   return (
     <div>
@@ -63,6 +75,7 @@ export default async function AdminGiocatoriPage({
                   {p.attivo ? "Disattiva" : "Attiva"}
                 </button>
               </form>
+              {!played.has(p.id) && <DeletePlayerButton playerId={p.id} name={playerName(p)} />}
             </li>
           ))}
         </ul>

@@ -81,3 +81,28 @@ export async function toggleActiveAction(formData: FormData) {
   revalidatePath("/admin/giocatori");
   revalidatePath("/classifiche");
 }
+
+// Eliminazione definitiva: solo per chi non ha mai giocato. Le presenze sono
+// collegate "on delete cascade", quindi cancellare un giocatore con partite
+// cambierebbe risultati e statistiche: per loro resta la disattivazione.
+export async function deletePlayerAction(formData: FormData) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const id = String(formData.get("id"));
+
+  const { count, error: countError } = await supabase
+    .from("match_participants")
+    .select("id", { count: "exact", head: true })
+    .eq("player_id", id);
+  if (countError) throw countError;
+  if ((count ?? 0) > 0) redirect("/admin/giocatori?toast=player-has-matches");
+
+  const { error } = await supabase.from("players").delete().eq("id", id);
+  if (error) throw error;
+
+  revalidatePath("/admin/giocatori");
+  revalidatePath("/classifiche");
+  revalidatePath("/mercato");
+  revalidatePath("/");
+  redirect("/admin/giocatori?toast=player-deleted");
+}
