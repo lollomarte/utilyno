@@ -123,6 +123,21 @@ export const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
+    href: "/pack-opening",
+    label: "Pack opening",
+    group: "extra",
+    icon: (active) => (
+      <path
+        d="M6 4h9l3 3v13H6zM6 8h12M9 12h6M9 15.5h4"
+        stroke="currentColor"
+        strokeWidth={active ? 2.4 : 2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    ),
+  },
+  {
     href: "/generatore-formazione",
     label: "Genera formazione",
     group: "extra",

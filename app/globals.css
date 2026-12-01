@@ -354,3 +354,176 @@ h3.font-display {
   pointer-events: none;
   filter: drop-shadow(0 1px 1px rgba(60, 40, 20, 0.25));
 }
+
+/* Pack opening (components/pack/PackOpening.tsx): bustina di figurine
+   dell'album, con striscia da strappare, e figurine coperte che si girano. */
+.pack {
+  position: relative;
+  width: 220px;
+  aspect-ratio: 5 / 7.6;
+  cursor: pointer;
+  filter: drop-shadow(3px 6px 0 rgba(60, 40, 20, 0.18)) drop-shadow(0 14px 24px rgba(60, 40, 20, 0.22));
+}
+.pack:disabled { cursor: default; }
+.pack-strip,
+.pack-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--album-blue);
+  /* bordi dentellati come la saldatura della bustina */
+  --zz: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+}
+.pack-strip {
+  top: 0;
+  height: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2a62ab, var(--album-blue));
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+.pack-strip-text {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 4px;
+}
+.pack-body {
+  top: 14%;
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 18%;
+  gap: 6px;
+  background:
+    linear-gradient(160deg, transparent 0 62%, var(--album-red) 62% 70%, var(--album-yellow) 70% 78%, transparent 78%),
+    linear-gradient(180deg, var(--album-blue), #163e74);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+}
+.pack-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: foil-shine 4s var(--ease-in-out) infinite;
+}
+.pack-badge {
+  transform: skewX(-12deg) rotate(-6deg);
+  background: var(--album-red);
+  border-radius: 6px;
+  padding: 2px 12px;
+  box-shadow: 3px 3px 0 var(--album-yellow);
+}
+.pack-badge span {
+  display: block;
+  transform: skewX(12deg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  text-transform: uppercase;
+  color: var(--album-yellow);
+  line-height: 1.1;
+}
+.pack-sub {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pack-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pack-stripe { width: 60%; height: 4px; background: linear-gradient(90deg, var(--album-red) 0 33%, var(--album-yellow) 33% 66%, #fff 66%); }
+.pack-count {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--album-yellow);
+  color: var(--album-red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1;
+}
+.pack-count b { font-size: 28px; }
+.pack-count small { font-size: 10px; font-weight: 600; }
+.pack-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, #fff8dc 0%, rgba(255, 241, 184, 0.7) 30%, transparent 70%);
+  pointer-events: none;
+}
+.pack-btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 17px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 3px 0 #14502a;
+  transition: transform 0.12s var(--ease-out, ease-out);
+}
+.pack-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #14502a; }
+
+.pack-card { width: 100%; perspective: 900px; }
+.pack-card-inner { position: relative; width: 100%; aspect-ratio: 5 / 7; transform-style: preserve-3d; }
+.pack-card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pack-card-front { transform: rotateY(180deg); }
+.pack-card-back {
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, var(--album-red) 0 33.3%, var(--album-yellow) 33.3% 66.6%, var(--album-blue) 66.6%) top / 100% 6px no-repeat,
+    var(--surface);
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 1px rgba(60, 40, 20, 0.18), 2px 4px 0 rgba(60, 40, 20, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pack-card-logo {
+  transform: skewX(-12deg) rotate(-8deg);
+  background: var(--album-red);
+  color: var(--album-yellow);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(12px, 3.6vw, 20px);
+  padding: 2px 8px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--album-blue);
+}
+/* Il bagliore sta sul contenitore: un filter sull'elemento 3D annullerebbe la rotazione. */
+.pack-card { border-radius: 8px; transition: box-shadow 0.3s ease-out; }
+.pack-card.is-glowing { box-shadow: 0 0 22px 6px rgba(247, 215, 116, 0.95), 0 0 6px 2px #fff1b8; }
+.pack-card.is-gold { box-shadow: 0 0 16px 4px rgba(247, 215, 116, 0.75); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pack-sheen { animation: none; }
+}
