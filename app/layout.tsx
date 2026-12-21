@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Oswald, Barlow } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { NavBar } from "@/components/NavBar";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ToastProvider } from "@/components/Toast";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </PullToRefresh>
           </ToastProvider>
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
